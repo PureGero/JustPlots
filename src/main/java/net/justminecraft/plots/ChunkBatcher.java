@@ -1,6 +1,5 @@
 package net.justminecraft.plots;
 
-import io.papermc.lib.PaperLib;
 import net.justminecraft.plots.util.AsyncUtil;
 import org.bukkit.World;
 import org.bukkit.block.data.BlockData;
@@ -68,7 +67,7 @@ public class ChunkBatcher implements Runnable {
 
         @Override
         public void run() {
-            PaperLib.getChunkAtAsync(world, cx, cz).thenAccept(chunk -> AsyncUtil.ensureMainThread(() -> {
+            world.getChunkAtAsync(cx, cz).thenAccept(chunk -> AsyncUtil.ensureMainThread(() -> {
                 try {
                     for (BlockToModify block : blocksToModify) {
                         chunk.getBlock(block.x, block.y, block.z).setBlockData(block.blockData, false);

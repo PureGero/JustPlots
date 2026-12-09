@@ -1,3 +1,8 @@
+JustPlots
+=========
+
+This plugin requires Paper. This plugin will not work on Spigot.
+
 Contributing
 ==========
 Download the source code with
@@ -30,7 +35,7 @@ repositories {
 }
 
 dependencies {
-  compile "net.justminecraft.plots:justplots:0.9.6"
+  compile "net.justminecraft.plots:justplots:0.9.9"
 }
 ```
 
@@ -47,7 +52,7 @@ Or in your pom.xml:
     <dependency>
         <groupId>net.justminecraft.plots</groupId>
         <artifactId>justplots</artifactId>
-        <version>0.9.6</version>
+        <version>0.9.9</version>
     </dependency>
 </dependencies>
 ```

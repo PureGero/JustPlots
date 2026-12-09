@@ -6,7 +6,7 @@
 
     <groupId>net.justminecraft.plots</groupId>
     <artifactId>justplots</artifactId>
-    <version>0.9.8-SNAPSHOT</version>
+    <version>0.9.9-SNAPSHOT</version>
     <description>Just a plots plugin for spigot, not much else</description>
     
     <name>JustPlots</name>
@@ -36,7 +36,7 @@
         </repository>
         <repository>
             <id>papermc-repo</id>
-            <url>https://papermc.io/repo/repository/maven-public/</url>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
     </repositories>
 
@@ -64,12 +64,6 @@
             <version>2.17.2</version>
             <scope>provided</scope>
         </dependency>
-        <dependency>
-            <groupId>io.papermc</groupId>
-            <artifactId>paperlib</artifactId>
-            <version>1.0.3</version>
-            <scope>compile</scope>
-         </dependency>
         <dependency>
             <groupId>org.bstats</groupId>
             <artifactId>bstats-bukkit</artifactId>
@@ -112,10 +106,6 @@
                 <configuration>
                     <dependencyReducedPomLocation>${project.build.directory}/dependency-reduced-pom.xml</dependencyReducedPomLocation>
                     <relocations>
-                        <relocation>
-                            <pattern>io.papermc.lib</pattern>
-                            <shadedPattern>${project.groupId}.paperlib</shadedPattern> <!-- Replace this -->
-                        </relocation>
                         <relocation>
                             <pattern>org.bstats</pattern>
                             <shadedPattern>net.justminecraft.plots.bstats</shadedPattern>

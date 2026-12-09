@@ -1,6 +1,5 @@
 package net.justminecraft.plots;
 
-import io.papermc.lib.PaperLib;
 import net.justminecraft.plots.events.PlotDeletedEvent;
 import net.justminecraft.plots.util.AsyncUtil;
 import net.justminecraft.plots.util.PaperUtil;
@@ -254,7 +253,7 @@ public class Plot implements Comparable<Plot> {
 
         Location signLoc = getSign();
 
-        PaperLib.getChunkAtAsync(getSign()).thenAccept(chunk -> AsyncUtil.ensureMainThread(() -> {
+        signLoc.getWorld().getChunkAtAsync(signLoc).thenAccept(chunk -> AsyncUtil.ensureMainThread(() -> {
             Block signBlock = chunk.getBlock(signLoc.getBlockX() & 0xF, signLoc.getBlockY(), signLoc.getBlockZ() & 0xF);
             future.complete(signBlock);
         }));

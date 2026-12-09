@@ -2,7 +2,6 @@ package net.justminecraft.plots;
 
 import com.earth2me.essentials.Essentials;
 import com.earth2me.essentials.User;
-import io.papermc.lib.PaperLib;
 import net.justminecraft.plots.commands.JustPlotsCommand;
 import net.justminecraft.plots.converters.PlotSquaredConverter;
 import net.justminecraft.plots.database.Database;
@@ -52,8 +51,6 @@ public class JustPlots extends JavaPlugin {
     public void onEnable() {
         plugin = this;
 
-        PaperLib.suggestPaper(this);
-
         database = new SQLiteDatabase(new File(this.getDataFolder(), "plots.db"));
         database.createTables();
 
@@ -72,9 +69,7 @@ public class JustPlots extends JavaPlugin {
             new WorldEditListener(this);
         }
 
-        if (PaperLib.isPaper()) {
-            new PaperListener(this);
-        }
+        new PaperListener(this);
 
         Metrics metrics = new Metrics(this, 10953);
         metrics.addCustomChart(new SingleLineChart("plot_counts", () -> plotWorlds.values().stream().mapToInt(plotWorld -> plotWorld.getPlots().size()).sum()));

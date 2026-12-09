@@ -1,6 +1,5 @@
 package net.justminecraft.plots;
 
-import io.papermc.lib.PaperLib;
 import net.justminecraft.plots.util.AsyncUtil;
 import net.justminecraft.plots.util.WorldHeight;
 import org.bukkit.Bukkit;
@@ -53,7 +52,7 @@ public class ResetManager {
         public void run() {
             World world = Bukkit.getWorld(plotWorld.getWorld());
 
-            PaperLib.getChunkAtAsync(world, minx >> 4, minz >> 4, false).thenAccept(chunk -> {
+            world.getChunkAtAsync(minx >> 4, minz >> 4, false).thenAccept(chunk -> {
                 if (chunk == null) {
                     return; // Not generated
                 }

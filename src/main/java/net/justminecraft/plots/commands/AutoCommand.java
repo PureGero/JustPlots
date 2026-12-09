@@ -1,6 +1,5 @@
 package net.justminecraft.plots.commands;
 
-import io.papermc.lib.PaperLib;
 import net.justminecraft.plots.JustPlots;
 import net.justminecraft.plots.Plot;
 import net.justminecraft.plots.PlotId;
